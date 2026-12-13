@@ -56,6 +56,7 @@ import {
   renderStyledQrToDataUrl,
 } from '../lib/qrRenderer';
 import { DetectedQrInfo, detectQrFromDataUrl } from '../lib/qrisParser';
+import { CapacityMeter } from './CapacityMeter';
 import { CipherPasswordFields } from './CipherPasswordFields';
 
 interface DualQrPayload {
@@ -1335,55 +1336,70 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
     'Tidak terbaca';
 
   return (
-    <div className="space-y-6">
-      {/* Focused Hero Header + Segmented Merchant / Consumer Switcher */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
-        <div>
-          <p className="text-xs font-semibold text-blue-700 tracking-wide">
+    <div className="space-y-7 sm:space-y-9">
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-6 lg:gap-10 border-b border-slate-200 pb-6">
+        <div className="lg:col-span-7">
+          <p className="text-sm font-semibold text-blue-700 tracking-wide">
             Cek QRIS sebelum bayar
           </p>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-            Scan tenang, bayar lebih aman
+          <h1 className="text-[30px] sm:text-4xl font-bold text-navy tracking-tight leading-[1.12] mt-2">
+            Cek QRIS tanpa ribet.
           </h1>
-          <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
-            Toko bisa pasang segel di QRIS-nya di sini. Pembeli tinggal scan kamera atau upload gambar buat memastikan QRIS-nya asli dan penerimanya sesuai.
+          <p className="text-base text-slate-600 mt-3 max-w-xl leading-relaxed">
+            Nggak perlu daftar. Buka kamera atau upload gambar, hasilnya langsung keluar.
           </p>
+          <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl text-sm">
+            <li className="flex items-center gap-2.5 text-slate-700">
+              <span className="w-7 h-7 rounded-full bg-[#F2D22E] text-navy font-bold flex items-center justify-center shrink-0">1</span>
+              <span>Scan atau upload QRIS</span>
+            </li>
+            <li className="flex items-center gap-2.5 text-slate-700">
+              <span className="w-7 h-7 rounded-full bg-[#F2D22E] text-navy font-bold flex items-center justify-center shrink-0">2</span>
+              <span>Isi nama toko tujuanmu</span>
+            </li>
+            <li className="flex items-center gap-2.5 text-slate-700">
+              <span className="w-7 h-7 rounded-full bg-[#4DB36A] text-white font-bold flex items-center justify-center shrink-0">3</span>
+              <span>Lihat hasilnya, baru bayar</span>
+            </li>
+          </ol>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-200/75 rounded-lg self-start md:self-auto" role="tablist">
+        <div className="lg:col-span-5 lg:flex lg:justify-end">
+        <div className="flex w-full items-center gap-1 p-1 bg-slate-100 rounded-xl self-start lg:max-w-md" role="tablist" aria-label="Pilih alat DualQR">
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'encode'}
             onClick={() => onTabChange('encode')}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-11 flex-1 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'encode'
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'bg-white text-blue-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Buat DualQR
+            Buat Segel
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'decode'}
             onClick={() => onTabChange('decode')}
-            className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-11 flex-1 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'decode'
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'bg-white text-blue-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Cek QR
+            Cek QRIS
           </button>
+        </div>
         </div>
       </div>
 
       {activeTab === 'encode' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT: Sisi Merchant */}
-          <form onSubmit={handleEncodeSubmit} className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+          <form onSubmit={handleEncodeSubmit} className="lg:col-span-5 bg-white border-2 border-blue-700 rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="pb-3 border-b border-slate-100">
               <div className="text-xs font-semibold text-blue-700">Untuk Pemilik Toko</div>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -2355,6 +2371,14 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                   )}
                 </div>
 
+                <div className="px-5 py-4 border-t border-slate-200 bg-white">
+                  <CapacityMeter
+                    usedBytes={encodeResult.payloadBytes}
+                    maxBytes={encodeResult.capacityBytes}
+                    mediaLabel="foto QR"
+                  />
+                </div>
+
                 {/* Tabular Integrity Strip */}
                 <div className="px-5 py-4 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div>
@@ -2396,10 +2420,10 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                   <button
                     type="button"
                     onClick={handleDownloadPng}
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="min-h-11 px-4 py-2 text-sm font-semibold text-blue-700 bg-white border border-blue-700 hover:bg-blue-50 rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
-                    Download PNG
+                    Unduh gambar bersegel
                   </button>
 
                   <button
@@ -2478,7 +2502,7 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
       ) : (
         /* DECODE WORKSPACE — MODE PEMBELI */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <form onSubmit={handleDecodeSubmit} className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+          <form onSubmit={handleDecodeSubmit} className="lg:col-span-5 bg-white border-2 border-blue-700 rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="pb-3 border-b border-slate-100">
               <div className="text-xs font-semibold text-blue-700">Untuk Pembeli</div>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -2488,7 +2512,7 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
 
             <div className="space-y-3">
               {/* Switcher: Upload Foto PNG vs Scan Langsung Kamera */}
-              <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
                 <button
                   type="button"
                   onClick={() => {
@@ -2496,14 +2520,14 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                     setCameraError(null);
                     setDecodeInputMethod('upload');
                   }}
-                  className={`py-2 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-11 py-2 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                     decodeInputMethod === 'upload'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" />
-                  Upload File
+                  Upload gambar
                 </button>
                 <button
                   type="button"
@@ -2512,14 +2536,14 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                     setCameraError(null);
                     void startCamera();
                   }}
-                  className={`py-2 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-11 py-2 px-2.5 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                     decodeInputMethod === 'camera'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Camera className="w-3.5 h-3.5" />
-                  Scan Kamera
+                  Buka kamera
                 </button>
               </div>
 
@@ -2559,7 +2583,7 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => void handleManualCameraCapture()}
@@ -2889,38 +2913,46 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
               >
                 {/* Verdict Banner */}
                 <div
-                  className={`px-5 py-4 flex flex-wrap items-start justify-between gap-3 ${
+                  className={`px-5 py-5 flex flex-wrap items-start justify-between gap-3 ${
                     effectiveReport.verdict === 'VERIFIED_DUALQR'
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-emerald-50 text-emerald-950'
                       : effectiveReport.verdict === 'VERIFIED_INFO_QR'
-                        ? 'bg-blue-700 text-white'
+                        ? 'bg-blue-50 text-blue-950'
                         : effectiveReport.verdict === 'VALID_STANDARD_QRIS'
-                          ? 'bg-amber-500 text-slate-950'
+                          ? 'bg-amber-50 text-amber-950'
                           : effectiveReport.verdict === 'UNREADABLE_QR'
-                            ? 'bg-slate-700 text-white'
-                            : 'bg-red-600 text-white'
+                            ? 'bg-slate-100 text-slate-900'
+                            : 'bg-red-50 text-red-950'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    {effectiveReport.verdict === 'VERIFIED_DUALQR' ? (
-                      <ShieldCheck className="w-6 h-6 text-white shrink-0 mt-0.5" />
-                    ) : effectiveReport.verdict === 'VERIFIED_INFO_QR' ? (
-                      <QrCode className="w-6 h-6 text-white shrink-0 mt-0.5" />
-                    ) : effectiveReport.verdict === 'VALID_STANDARD_QRIS' ? (
-                      <AlertTriangle className="w-6 h-6 text-slate-950 shrink-0 mt-0.5" />
-                    ) : effectiveReport.verdict === 'UNREADABLE_QR' ? (
-                      <AlertCircle className="w-6 h-6 text-white shrink-0 mt-0.5" />
-                    ) : (
-                      <ShieldAlert className="w-6 h-6 text-white shrink-0 mt-0.5" />
-                    )}
+                    <span
+                      className={`w-11 h-11 rounded-full bg-white flex items-center justify-center shrink-0 ${
+                        effectiveReport.verdict === 'VERIFIED_DUALQR'
+                          ? 'text-emerald-700'
+                          : effectiveReport.verdict === 'VERIFIED_INFO_QR'
+                            ? 'text-blue-700'
+                            : effectiveReport.verdict === 'VALID_STANDARD_QRIS'
+                              ? 'text-amber-700'
+                              : effectiveReport.verdict === 'UNREADABLE_QR'
+                                ? 'text-slate-700'
+                                : 'text-red-700'
+                      }`}
+                    >
+                      {effectiveReport.verdict === 'VERIFIED_DUALQR' ? (
+                        <ShieldCheck className="w-5 h-5" />
+                      ) : effectiveReport.verdict === 'VERIFIED_INFO_QR' ? (
+                        <QrCode className="w-5 h-5" />
+                      ) : effectiveReport.verdict === 'VALID_STANDARD_QRIS' ? (
+                        <AlertTriangle className="w-5 h-5" />
+                      ) : effectiveReport.verdict === 'UNREADABLE_QR' ? (
+                        <AlertCircle className="w-5 h-5" />
+                      ) : (
+                        <ShieldAlert className="w-5 h-5" />
+                      )}
+                    </span>
                     <div>
-                      <div
-                        className={`text-xs font-semibold ${
-                          effectiveReport.verdict === 'VALID_STANDARD_QRIS'
-                            ? 'text-slate-900/80'
-                            : 'text-white/85'
-                        }`}
-                      >
+                      <div className="text-xs font-bold tracking-wide text-slate-600">
                         {effectiveReport.verdict === 'VERIFIED_DUALQR'
                           ? 'TERVERIFIKASI · ASLI & BERSEGEL'
                           : effectiveReport.verdict === 'VERIFIED_INFO_QR'
@@ -2938,21 +2970,21 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                                       : 'HATI-HATI · BUKAN QRIS RESMI'}
                       </div>
                       <h2
-                        className={`text-base sm:text-lg font-bold tracking-tight mt-0.5 ${
+                        className={`text-xl sm:text-2xl font-bold tracking-tight leading-tight mt-1 ${
                           effectiveReport.verdict === 'VALID_STANDARD_QRIS'
-                            ? 'text-slate-950'
-                            : 'text-white'
+                            ? 'text-amber-950'
+                            : effectiveReport.verdict === 'VERIFIED_DUALQR'
+                              ? 'text-emerald-950'
+                              : effectiveReport.verdict === 'VERIFIED_INFO_QR'
+                                ? 'text-blue-950'
+                                : effectiveReport.verdict === 'UNREADABLE_QR'
+                                  ? 'text-slate-900'
+                                  : 'text-red-950'
                         }`}
                       >
                         {effectiveReport.stage4.headline}
                       </h2>
-                      <p
-                        className={`text-xs mt-1 leading-relaxed ${
-                          effectiveReport.verdict === 'VALID_STANDARD_QRIS'
-                            ? 'text-slate-900'
-                            : 'text-white/95'
-                        }`}
-                      >
+                      <p className="text-sm mt-2 leading-relaxed text-slate-700">
                         {effectiveReport.stage4.detail}
                       </p>
                     </div>
@@ -2964,7 +2996,7 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                     <button
                       type="button"
                       onClick={copySecret}
-                      className="px-3 py-1.5 text-xs font-medium text-slate-900 bg-white hover:bg-slate-50 rounded-lg flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="min-h-11 px-3 py-1.5 text-xs font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       {copied ? 'Udah disalin' : 'Salin Info'}
@@ -3002,7 +3034,7 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                 )}
 
                 {/* Detail Pengecekan */}
-                <div className="px-5 py-4 border-b border-slate-200 bg-slate-50/70">
+                <div id="verification-details" className="px-5 py-4 border-b border-slate-200 bg-slate-50/70 scroll-mt-24">
                   <div className="text-xs font-semibold text-slate-800 mb-3">
                     Ringkasan Cek
                   </div>
@@ -3357,6 +3389,21 @@ export function DualQrModule({ activeTab, onTabChange, demoTrigger }: DualQrModu
                         {decodedSecret.rawText}
                       </div>
                     )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-4 border-t border-slate-200">
+                      <button
+                        type="button"
+                        onClick={() => decodeInputRef.current?.click()}
+                        className="min-h-11 px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors cursor-pointer"
+                      >
+                        Cek QRIS lain
+                      </button>
+                      <a
+                        href="#verification-details"
+                        className="min-h-11 px-4 py-2.5 text-sm font-semibold text-blue-700 bg-white border border-blue-700 hover:bg-blue-50 rounded-lg transition-colors flex items-center justify-center"
+                      >
+                        Lihat detail teknis
+                      </a>
+                    </div>
                   </div>
                 )}
               </div>

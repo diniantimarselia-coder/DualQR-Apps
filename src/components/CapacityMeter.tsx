@@ -14,10 +14,10 @@ export function CapacityMeter({ usedBytes, maxBytes, mediaLabel = 'media' }: Cap
   const isWarning = !isOverflow && ratio > 0.8;
 
   const barColor = isOverflow
-    ? 'bg-red-600'
+    ? 'bg-red-700'
     : isWarning
-      ? 'bg-amber-600'
-      : 'bg-blue-700';
+      ? 'bg-amber-700'
+      : 'bg-emerald-500';
 
   return (
     <div className="space-y-1.5">
@@ -28,7 +28,14 @@ export function CapacityMeter({ usedBytes, maxBytes, mediaLabel = 'media' }: Cap
         </span>
       </div>
 
-      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+      <div
+        className="h-2 w-full bg-slate-200 rounded-full overflow-hidden"
+        role="progressbar"
+        aria-label={`Ruang segel di ${mediaLabel}`}
+        aria-valuemin={0}
+        aria-valuemax={Math.max(1, maxBytes)}
+        aria-valuenow={Math.min(usedBytes, maxBytes)}
+      >
         <div
           className={`h-full transition-all duration-150 ${barColor}`}
           style={{ width: `${Math.max(usedBytes > 0 ? 2 : 0, pct)}%` }}

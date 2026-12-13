@@ -1,20 +1,103 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #0B4A86;
+  --color-brand-dark: #083B6D;
+  --color-navy: #0B2E57;
+  --color-sun: #F2D22E;
+  --color-success: #4DB36A;
+  --color-success-ink: #1E6B3A;
+  --color-warning: #E0A100;
+  --color-warning-ink: #7A4F00;
+  --color-danger: #C62828;
+  --color-danger-ink: #9B1C1C;
+  --color-canvas: #FFFFFF;
+  --color-soft-blue: #F3F8FD;
+  --color-soft-green: #EEF7F0;
+  --color-line: #E3EAF3;
+
+  --color-slate-50: var(--color-soft-blue);
+  --color-slate-100: var(--color-soft-blue);
+  --color-slate-200: var(--color-line);
+  --color-slate-300: #CBD6E2;
+  --color-slate-400: #66758A;
+  --color-slate-500: #5D6F84;
+  --color-slate-600: #435A72;
+  --color-slate-700: var(--color-navy);
+  --color-slate-800: var(--color-navy);
+  --color-slate-900: var(--color-navy);
+  --color-slate-950: #082441;
+
+  --color-blue-50: var(--color-soft-blue);
+  --color-blue-100: #E2EFFA;
+  --color-blue-200: #C6DFF2;
+  --color-blue-400: #7AA6CE;
+  --color-blue-500: #1762A2;
+  --color-blue-600: var(--color-brand);
+  --color-blue-700: var(--color-brand);
+  --color-blue-800: var(--color-brand-dark);
+  --color-blue-900: var(--color-navy);
+
+  --color-emerald-50: #EEF7F0;
+  --color-emerald-100: #DCEFE1;
+  --color-emerald-200: #B9DFC3;
+  --color-emerald-400: #4DB36A;
+  --color-emerald-500: #328B4D;
+  --color-emerald-600: #287A43;
+  --color-emerald-700: #1E6B3A;
+  --color-emerald-800: #18552F;
+  --color-emerald-900: #124326;
+
+  --color-amber-50: #FFF8E2;
+  --color-amber-100: #FCEFC4;
+  --color-amber-300: #EBD27C;
+  --color-amber-500: #E0A100;
+  --color-amber-600: #9B6800;
+  --color-amber-700: #7A4F00;
+  --color-amber-800: #684300;
+  --color-amber-900: #593B00;
+  --color-amber-950: #402900;
+
+  --color-red-50: #FFF1F1;
+  --color-red-200: #F2C6C6;
+  --color-red-300: #E6A0A0;
+  --color-red-400: #D97777;
+  --color-red-600: #C62828;
+  --color-red-700: #B21E25;
+  --color-red-800: #9B1C1C;
+  --color-red-900: #7F1919;
+  --color-red-950: #601313;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color: var(--color-navy);
+    background: var(--color-canvas);
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
   }
 }
 
@@ -22,7 +105,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle range slider for comparison and audio scrubbing */
 input[type="range"].studio-range {
   -webkit-appearance: none;
   appearance: none;
@@ -32,19 +114,35 @@ input[type="range"].studio-range {
 input[type="range"].studio-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: #e2e8f0;
+  background: #e3eaf3;
 }
 
 input[type="range"].studio-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 9999px;
-  background: #1d4ed8;
+  background: #0B4A86;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
-  margin-top: -6px;
+  box-shadow: 0 1px 3px rgba(11, 46, 87, 0.18);
+  margin-top: -7px;
+  cursor: pointer;
+}
+
+input[type="range"].studio-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #e3eaf3;
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #0B4A86;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(11, 46, 87, 0.18);
   cursor: pointer;
 }
 
@@ -53,5 +151,6 @@ input[type="range"].studio-range::-webkit-slider-thumb {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

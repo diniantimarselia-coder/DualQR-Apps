@@ -34,7 +34,7 @@ export function CipherPasswordFields({
             <button
               type="button"
               onClick={() => onCipherModeChange('aes-gcm')}
-              className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-11 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 cipherMode === 'aes-gcm'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -45,7 +45,7 @@ export function CipherPasswordFields({
             <button
               type="button"
               onClick={() => onCipherModeChange('xor-sha256')}
-              className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-11 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 cipherMode === 'xor-sha256'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -69,13 +69,13 @@ export function CipherPasswordFields({
             onChange={(e) => onPasswordChange(e.target.value)}
             placeholder={passwordPlaceholder}
             autoComplete="off"
-            className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+            className="w-full min-h-11 pl-9 pr-12 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
           />
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? 'Sembunyikan kunci' : 'Tampilkan kunci'}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-500 hover:text-slate-700 cursor-pointer"
           >
             {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
