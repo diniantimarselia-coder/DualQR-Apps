@@ -1,0 +1,6 @@
+{
+  "name": "VeriMark Studio",
+  "description": "Suite aplikasi steganografi berbasis web dengan algoritma LSB dan enkripsi AES-256-GCM untuk watermarking gambar, DualQR, brankas foto, dan audio WAV.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
